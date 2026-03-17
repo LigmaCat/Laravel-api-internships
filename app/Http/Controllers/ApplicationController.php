@@ -79,4 +79,27 @@ class ApplicationController extends Controller
                 ], 500);
             }
     }
+    
+    public function storeViaProcedure(Request $request)
+            {
+                try {
+                    DB::statement('CALL create_application(?, ?, ?, ?)', [
+                        $request->users_id,
+                        $request->internships_id,
+                        $request->group_id,
+                        $request->motivation_letter
+                ]);
+
+                return response()->json([
+                    'message' => 'Application created via procedure'
+                ], 201);
+
+            } catch (\Exception $e) {
+                return response()->json([
+                    'message' => 'Failed',
+                    'error' => $e->getMessage()
+                ], 500);
+            }
+        }
+
 }
