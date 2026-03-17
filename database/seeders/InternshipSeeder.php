@@ -14,6 +14,8 @@ class InternshipSeeder extends Seeder
 {
     public function run(): void
     {
+
+    
         // Create groups
         $pt2024 = Group::create(['name' => 'PT2024']);
         $pt2023 = Group::create(['name' => 'PT2023']);

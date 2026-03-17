@@ -13,7 +13,7 @@ class Application extends Model
         'group_id',
         'internships_id',
         'approved_at',
-        'motivation_letter',
+        'motivation_letter'
     ];
 
     protected $casts = [
