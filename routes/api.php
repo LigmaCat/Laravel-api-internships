@@ -9,5 +9,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/applications', [ApplicationController::class, 'index']);
+
 Route::post('/applications', [ApplicationController::class, 'store']);
 Route::post('/applications/procedure', [ApplicationController::class, 'storeViaProcedure']);
